@@ -72,7 +72,7 @@ public class HttpServletRequestResource {
 
 }
 ```
-More examples using @Context annotations
+### More examples using @Context Annotations
 ```java
 @Path("/resource-context")
 public class ResourceContextResource {
