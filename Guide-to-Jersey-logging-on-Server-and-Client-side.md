@@ -2,11 +2,11 @@ In this guide, we will see how to enable logging in jersey rest API web applicat
 Basically we can enable logging on server and client side.
 In this guide we will learn step by step with complete source code example.
 Technology and tools used:
-Maven 3
-JDK 8
-Jersey 2.27 
-Apache Tomcat  8.5
-Eclipse Neon
+* Maven 3
+* JDK 8
+* Jersey 2.27 
+* Apache Tomcat  8.5
+* Eclipse Neon
 ### Create Maven web application Project
 
 You can create a quick start Java web application project by using the Maven `maven-archetype-webapp` template. In a terminal (*uix or Mac) or command prompt (Windows), navigate to the folder you want to create the project.
@@ -179,7 +179,7 @@ public class UserResource {
 	}
 }
 ```
-Jersey Deployment Configuration(Web.xml not required)
+### Jersey Deployment Configuration(Web.xml not required)
 ```java
 import javax.ws.rs.ApplicationPath;
 
@@ -201,7 +201,7 @@ From above configuration, the important part to configure logging on server side
 register(new LoggingFeature(Logger.getLogger(LoggingFeature.DEFAULT_LOGGER_NAME),
 				Level.INFO, LoggingFeature.Verbosity.PAYLOAD_ANY, 10000));
 ```
-Configure Client side logging 
+### Configure Client side logging 
 ```java
 package com.javadevelopersguide.jersey.client;
 
@@ -242,6 +242,7 @@ From above configuration, the important part to configure logging on client side
 ClientConfig config = new ClientConfig();
 		config.register(new LoggingFeature(Logger.getLogger(LoggingFeature.DEFAULT_LOGGER_NAME), Level.INFO, LoggingFeature.Verbosity.PAYLOAD_ANY, 10000));
 ```
+### Output:
 Let's print the logging in console:
 ```
 Jun 13, 2018 6:15:02 PM org.glassfish.jersey.logging.LoggingInterceptor log
