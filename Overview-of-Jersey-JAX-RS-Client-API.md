@@ -1,4 +1,11 @@
-### Getting started with the client API
+Follow below standard steps to write Jersey JAX RS Client API
+* Adding dependencies
+* Creating and configuring a Client instance
+* Targeting a web resource
+* Identifying resource on WebTarget
+* Invoking a HTTP request
+* Complete Example
+### Add dependencies to use Jersey JAX-RS Client support
 
 Add dependencies when using the Jersey JAX-RS Client support
 ```xml
@@ -91,7 +98,7 @@ Response postResponse =
                 .post(Entity.entity("A string entity to be POSTed", MediaType.TEXT_PLAIN));
 ```
 
-Example summary
+### Example summary
 The following code puts together the pieces used in the earlier examples.
 ```java
 ClientConfig clientConfig = new ClientConfig();
