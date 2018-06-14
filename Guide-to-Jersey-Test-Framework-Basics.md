@@ -286,3 +286,18 @@ public void testGetById() {
 mvn test -Dtest=classname
 ```
 2. From eclipse ,right click and run as Junit Test
+**6. Print output to console.**
+```
+Jun 14, 2018 11:20:02 AM org.glassfish.jersey.test.jetty.JettyTestContainerFactory$JettyTestContainer <init>
+INFO: Creating JettyTestContainer configured at the base URI http://localhost:9998/
+log4j:WARN No appenders could be found for logger (org.eclipse.jetty.util.log).
+log4j:WARN Please initialize the log4j system properly.
+log4j:WARN See http://logging.apache.org/log4j/1.2/faq.html#noconfig for more info.
+200
+[{"email":"demo@gmail.com","id":100,"name":"A"},{"email":"demo1@gmail.com","id":101,"name":"B"},{"email":"demo2@gmail.com","id":102,"name":"C"}]
+Jun 14, 2018 11:20:04 AM org.glassfish.jersey.test.jetty.JettyTestContainerFactory$JettyTestContainer <init>
+INFO: Creating JettyTestContainer configured at the base URI http://localhost:9998/
+200
+{"email":"me@gmail.com","id":100,"name":"me"}
+```
+
