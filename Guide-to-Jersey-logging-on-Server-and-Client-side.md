@@ -236,7 +236,7 @@ public class UserResourceClient {
 	}
 
 }
-
+```
 From above configuration, the important part to configure logging on client side is:
 ```java
 ClientConfig config = new ClientConfig();
