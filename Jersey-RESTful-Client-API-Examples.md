@@ -416,7 +416,8 @@ public class User {
 	}
 }
 ```
-Jersey Configuration (do not need web.xml)
+### Jersey Configuration (do not need web.xml)
+Jersey application Configuration. This configures jersey so we don’t need a web.xml file.
 ```java
 package com.javadevelopersguide.jersey.config;
 
@@ -436,6 +437,8 @@ public class JerseyServletContainerConfig extends ResourceConfig {
 }
 ```
 ### UserResourceClient class
+
+```java
 package com.javadevelopersguide.jersey.client;
 
 import javax.ws.rs.client.Client;
