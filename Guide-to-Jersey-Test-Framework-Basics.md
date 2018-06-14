@@ -286,6 +286,7 @@ public void testGetById() {
 mvn test -Dtest=classname
 ```
 2. From eclipse ,right click and run as Junit Test
+
 **6. Print output to console.**
 ```
 Jun 14, 2018 11:20:02 AM org.glassfish.jersey.test.jetty.JettyTestContainerFactory$JettyTestContainer <init>
