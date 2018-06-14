@@ -151,9 +151,9 @@ A JSON error body should provide a few things for the developer – a useful err
 A good error message response might look something like this:
 ```json
 {
-“code”: 1234,
-“message” : “Something bad happened :(“,
-“description” : “More details about the error here”
+   “code”: 1234,
+   “message” : “Something bad happened :(“,
+   “description” : “More details about the error here”
 }
 ```
 
