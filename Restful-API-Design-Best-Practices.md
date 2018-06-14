@@ -1,4 +1,21 @@
 Before designing and developing Rest API, I suggest you to read this guide to develop good Rest API'S.
+
+### How to create Rest API URL
+URI is assigned to the extracted resource for identifying it.
+
+**It is recommended to use following formats for the URL.**
+```
+http(s)://{Domain name (:Port number)}/{A value indicating REST API}/{API version}/{path for identifying a resource}
+
+http(s)://{Domain name indicating REST API(:Port number)}/{API version}/{path for identifying a resource}
+```
+A typical example is given below.
+
+http://example.com/api/v1/members/M000000001
+
+http://api.example.com/v1/members/M000000001
+
+
 ### Rest API endpoints(resource URL)
 Let’s write few APIs for **Companies** which has some **Employees**, to understand more.
 `/getAllEmployees` is an API which will respond with the list of employees. Few more APIs around a Company will look like as follows:
@@ -157,3 +174,11 @@ A good error message response might look something like this:
 }
 ```
 
+### References
+https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design
+
+https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9
+
+https://www.snyxius.com/21-best-practices-designing-launching-restful-api/
+
+https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api
