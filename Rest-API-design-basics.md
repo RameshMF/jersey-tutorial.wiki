@@ -49,3 +49,13 @@ JSON
     ]
 } 
 ```
+
+https://memorynotfound.com/category/apache/httpclient/
+
+https://docs.microsoft.com/en-us/azure/architecture/best-practices/api-design
+
+https://hackernoon.com/restful-api-designing-guidelines-the-best-practices-60e1d954e7c9
+
+https://www.snyxius.com/21-best-practices-designing-launching-restful-api/
+
+https://www.vinaysahni.com/best-practices-for-a-pragmatic-restful-api
