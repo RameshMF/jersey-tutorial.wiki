@@ -407,7 +407,7 @@ Complete web.xml file looks:
 </web-app>
 ```
 
-Deployment:
+### Deployment
 it is web application, so either it can be deployed from external tomcat server or run from eclipse.
 
 Refer the Rest endpoint url's:
