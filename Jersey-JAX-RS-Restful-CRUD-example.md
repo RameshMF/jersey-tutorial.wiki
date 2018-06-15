@@ -1,10 +1,10 @@
 In this tutorial, all the latest technologies are used to demonstrate CRUD Rest API using Jersey JAX-RS.
 Technology and tools used:
-Maven 3
-JDK 8
-Jersey 2.27 
-Apache Tomcat  8.5
-Eclipse Neon
+* Maven 3
+* JDK 8
+* Jersey 2.27 
+* Apache Tomcat  8.5
+* Eclipse Neon
 ### Create Maven web application Project
 
 You can create a quick start Java web application project by using the Maven `maven-archetype-webapp` template. In a terminal (*uix or Mac) or command prompt (Windows), navigate to the folder you want to create the project.
@@ -386,5 +386,41 @@ public class UserResourceClient {
 }
 
 ```
+Deployment:
+it is web application, so either it can be deployed from external tomcat server or run from eclipse.
 
+Refer the Rest endpoint url's:
+
+1. To fetch all the users.
+
+Http Method : POST
+http://localhost:8080/jersey-spring-integration/users
+Response:
+
+2. Get specific user by id 
+```
+Http Method : GET
+http://localhost:8080/jersey-spring-integration/users/user/100
+Response : {"email":"me@gmail.com","id":100,"name":"me"}
+```
+3. Create new user 
+```
+Http Method : POST
+http://localhost:8080/jersey-spring-integration/users
+Request JSON : {"email":"demod@gmail.com","id":106,"name":"D"}
+Response : 201
+```
+4. Update user
+```
+Http Method : PUT
+http://localhost:8080/jersey-spring-integration/users/user/100
+Request JSON : {"email":"demod@gmail.com","id":100,"name":"D"}
+Response : 200
+```
+5. Delete User
+```
+Http Method : DELETE
+http://localhost:8080/jersey-spring-integration/users/user/100
+Response : 204
+```
 
