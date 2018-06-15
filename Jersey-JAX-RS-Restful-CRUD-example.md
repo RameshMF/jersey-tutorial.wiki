@@ -386,17 +386,18 @@ public class UserResourceClient {
 }
 
 ```
-Deployment:
+### Deployment
 it is web application, so either it can be deployed from external tomcat server or run from eclipse.
 
-Refer the Rest endpoint url's:
+Rest endpoint url's, request and response details for your reference.
 
 1. To fetch all the users.
-
-Http Method : POST
+```
+Http Method : GET
 http://localhost:8080/jersey-spring-integration/users
-Response:
-
+Response JSON :
+[{"email":"demo@gmail.com","id":100,"name":"A"},{"email":"demo1@gmail.com","id":101,"name":"B"},{"email":"demo2@gmail.com","id":102,"name":"C"}]
+```
 2. Get specific user by id 
 ```
 Http Method : GET
