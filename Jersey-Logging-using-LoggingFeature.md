@@ -1,6 +1,6 @@
 Overview 
 
-Jersey Logging supports the logging request and response via internal client and server filters, which are configured and registered by `LoggingFeature 's` properties. `LoggingFeature` has been introduced in **Jersey 2.23** version and deprecates an older **LoggingFilter**.
+Jersey Logging supports the logging request and response via internal client and server filters, which are configured and registered by `LoggingFeature` properties. `LoggingFeature` has been introduced in **Jersey 2.23** version and deprecates an older **LoggingFilter**.
 
 ### Logging on the Server side
 
@@ -104,7 +104,8 @@ For example:
 ```java
 protected static ClientConfig createClientConfig() {
 	ClientConfig config = new ClientConfig();
-	config.register(new LoggingFeature(Logger.getLogger(LoggingFeature.DEFAULT_LOGGER_NAME), Level.INFO, LoggingFeature.Verbosity.PAYLOAD_ANY, 10000));
+	config.register(new LoggingFeature(Logger.getLogger(LoggingFeature.DEFAULT_LOGGER_NAME),
+        Level.INFO, LoggingFeature.Verbosity.PAYLOAD_ANY, 10000));
 	return config;
 }
 
