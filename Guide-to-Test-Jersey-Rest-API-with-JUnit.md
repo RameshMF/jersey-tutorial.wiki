@@ -23,7 +23,44 @@ $ mvn archetype:generate -DgroupId=com.ramesh
 	-DarchetypeArtifactId=maven-archetype-webapp 
 	-DinteractiveMode=false
 ```
-
+### Web application packaging structure
+In typical web application the packaging structure may look:
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── jersey
+    │   │               ├── model
+    │   │               │   └── User.java
+    │   │               ├── service
+    │   │               │   ├── UserService.java
+    │   │               │   └── impl
+    │   │               │       └── UserServiceImpl.java
+    │   │               └── resources
+    │   │               |    └── UserResource.java
+    │   │               └── client
+    │   │                     └── UserResourceClient.java
+    │   ├── resources
+            └── logback.xml
+    │   └── webapp
+    │       ├── WEB-INF
+    │       │   ├── classes
+    │       │   └── web.xml
+    │       ├── images
+    │       └── styles
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── jersey
+        │               └── resources
+        │                   └── UserResourceTest.java
+        └── resources
+            └── logback-test.xml
+```
 ### Update pom.xml file
 Let's configure **jersey, junit and jetty**. We use the `maven-war-plugin` to tell maven not to fail over the missing web.xml file. Because we don’t need it for this application.
 ```xml
