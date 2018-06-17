@@ -22,7 +22,7 @@ $ mvn archetype:generate -DgroupId=com.ramesh
 	-DarchetypeArtifactId=maven-archetype-webapp 
 	-DinteractiveMode=false
 ```
-Web application packaging structure
+### Web application packaging structure
 In typical web application the packaging structure may look:
 ```
 ── pom.xml
