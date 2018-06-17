@@ -23,7 +23,46 @@ To support Eclipse, use Maven command :
 ```
 mvn eclipse:eclipse -Dwtpversion=2.0
 ```
+### Project Packaging Structure
+In a typical Jersey application, the project packaging structure may look:
 
+**Production**
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and Spring configuration
+* src/main/webapp - deployment descriptor(web.xml), WEB-INF, JSP views under WEB-INF folder, static resources.
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and Spring configuration
+
+```
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── jersey
+    │   │               └── resources
+    │   │               |    └── HelloWorldResource.java
+    |   │               └── config
+    |   │                   └── MyApplication.java
+    │   ├── resources
+    │   └── webapp
+    │       ├── WEB-INF
+    │       │   ├── classes
+    │       │   └── web.xml
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── jersey
+        │               └── resources
+        │                   └── HelloWorldResourceTest.java
+        └── resources
+```
 ### Update Jersey dependencies in pom.xml file
 
 ```xml
@@ -115,11 +154,11 @@ import javax.ws.rs.ApplicationPath;
 import org.glassfish.jersey.server.ResourceConfig;
 
 @ApplicationPath("resources")
-public class JerseyServletContainerConfig extends ResourceConfig {
-	public JerseyServletContainerConfig() {
+public class MyApplication extends ResourceConfig {
+	public MyApplication() {
 		// if there are more than two packanges then separate them with semicolon
 		// exmaple : packages("org.foo.rest;org.bar.rest");
-		packages("com.javadevelopersguide.jersey.helloworld");
+		packages("com.javadevelopersguide.jersey.resources");
 	}
 }
 ```
