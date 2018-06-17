@@ -33,6 +33,58 @@ $ mvn archetype:generate -DgroupId=com.ramesh
 	-DarchetypeArtifactId=maven-archetype-webapp 
 	-DinteractiveMode=false
 ```
+### Project Packaging Structure
+In a typical Jersey application, the project packaging structure may look:
+
+**Production**
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and configuration files
+* src/main/webapp - deployment descriptor(web.xml), WEB-INF, JSP views under WEB-INF folder, static resources
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and configuration files
+```
+── jersey-spring-integration
+── pom.xml
+└── src
+    ├── main
+    │   ├── java
+    │   │   └── com
+    │   │       └── javadevelopersguide
+    │   │           └── jersey
+    │   │               ├── model
+    │   │               │   └── User.java
+    │   │               ├── services
+    │   │               │   ├── UserService.java
+    │   │               │   └── impl
+    │   │               │       └── UserServiceImpl.java
+    │   │               └── resources
+    │   │               |    └── UserResource.java
+    │   │               └── client
+    │   │                     └── UserResourceClient.java
+    │   │               └── config
+    │   │                     └── MyApplication.java
+    │   ├── resources
+            └── applicationContext.xml
+    │   └── webapp
+    │       ├── WEB-INF
+    │       │   ├── classes
+    │       │   └── web.xml
+    │       ├── images
+    │       └── styles
+    └── test
+        ├── java
+        │   └── com
+        │       └── javadevelopersguide
+        │           └── jersey
+        │               └── resources
+        │                   └── UserResourceTest.java
+        └── resources
+            └── logback-test.xml
+```
 
 ### Update pom.xml file
 ```xml
