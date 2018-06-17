@@ -28,13 +28,13 @@ In a typical Jersey application, the project packaging structure may look:
 **Production**
 
 * src/main/java – Java Source code packages and classes
-* src/main/resources – NON-Java Resources, such as property files and Spring configuration
-* src/main/webapp - deployment descriptor(web.xml), WEB-INF, JSP views under WEB-INF folder, static resources.
+* src/main/resources – NON-Java Resources, such as property files and configuration files
+* src/main/webapp - deployment descriptor(web.xml), WEB-INF, JSP views under WEB-INF folder, static resources
 
 **Test**
 
 * src/test/java – Test Source code packages and classes
-* src/test/resources – NON-Java Resources, such as property files and Spring configuration:
+* src/test/resources – NON-Java Resources, such as property files and configuration files
 ```
 ── pom.xml
 └── src
