@@ -23,8 +23,19 @@ $ mvn archetype:generate -DgroupId=com.ramesh
 	-DarchetypeArtifactId=maven-archetype-webapp 
 	-DinteractiveMode=false
 ```
-### Web application packaging structure
-In typical web application the packaging structure may look:
+### Project Packaging Structure
+In a typical Jersey application, the project packaging structure may look:
+
+**Production**
+
+* src/main/java – Java Source code packages and classes
+* src/main/resources – NON-Java Resources, such as property files and configuration files
+* src/main/webapp - deployment descriptor(web.xml), WEB-INF, JSP views under WEB-INF folder, static resources
+
+**Test**
+
+* src/test/java – Test Source code packages and classes
+* src/test/resources – NON-Java Resources, such as property files and configuration files
 ```
 ── pom.xml
 └── src
