@@ -83,7 +83,7 @@ In a typical Jersey application, the project packaging structure may look:
         │               └── resources
         │                   └── UserResourceTest.java
         └── resources
-            └── logback-test.xml
+            └── applicationContext-test.xml
 ```
 
 ### Update pom.xml file
