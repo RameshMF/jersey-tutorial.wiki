@@ -1,7 +1,13 @@
-REST is an acronym and stands for REpresentational State Transfer. REST was first described by Roy Fielding in his PhD thesis, published in 2000. Over the years it has gained acceptance as a better and easier alternative to SOAP and WSDL (Web Service Description Language).
-
 Representational State Transfer (REST) is an architectural style that defines a set of constraints and properties based on HTTP.
 REST is an architectural style for building distributed systems based on hypermedia. REST is independent of any underlying protocol and is not necessarily tied to HTTP. However, most common REST implementations use HTTP as the application protocol, and this guide focuses on designing REST APIs for HTTP.
+
+Let's discuss each character meaning used in `REST` word:
+
+* **Resources**- You can think of those as the "nouns" of your system. For example, in a food-delivery service API, the nouns would be restaurant, menu, menu item, restaurant owner, etc. Those nouns are what hold the State, the "**S**" in REST.
+
+* **Representations**- Representations are the way API clients see the resources. A RESTful API never hands resources directly to a user. Interactions happen only via representations of the real resource. For example, you can store all the menu items for a restaurant in a database table, but the representations of these items in your API might be a list of names and prices, perhaps filtered to reflect restrictions specified by the user. To do this, we use media types such as JSON and XML. That's why REST is "**RE**"presentational.
+
+* **Actions**- Because API clients do not have direct access to resources, they need actions to alter the state of a resource. Those actions are the verbs of our system. They are what "transfer" the state, the "**T**" of REST.
 
 ## Architectural properties
 
