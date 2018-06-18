@@ -1,3 +1,6 @@
+
+Reference 
+https://docs.oracle.com/en/cloud/saas/service/18a/cxsvc/c_osvc_get.html
 ## Examples of GET
 Use the GET method to retrieve resource data. You can use the GET method for the following:
 
