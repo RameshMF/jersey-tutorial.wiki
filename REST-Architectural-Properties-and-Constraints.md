@@ -71,7 +71,7 @@ Let us see what each of these constraints mean:
 ### Client-Server
 This is a major constraint and it simply requires the existence of a client component that sends requests and a server component that receives requests. After receiving a request the server may also issue a response to the client. This constraint is based on the principle of Separation of concerns.
 
-[Separation of concerns](https://github.com/RameshMF/jersey-rest-api-developer-guide/blob/master/client%20server.jpg?raw=true)
+![Separation of concerns](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements02.jpg)
 
 **Note:** Concerns are the different aspects of software functionality. For instance, the "business logic" of software is a concern, and the interface through which a person uses this logic is another. The separation of concerns is keeping the code for each of these concerns separate. Changing the interface should not require changing the business logic code, and vice versa. Model-View-Controller (MVC) design pattern is an excellent example of separating these concerns for better software maintainability.
 
@@ -85,6 +85,7 @@ Applying separation of concerns: Client-Server as in the diagram above:
 ### Stateless
 The notion of statelessness is defined from the perspective of the server. The constraint says that the server should not remember the state of the application. As a consequence, the client should send all information necessary for execution along with each request, because the server cannot reuse information from previous requests as it didn’t memorize them. All info needed is in message.
 
+![](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements03.jpg)
 Figure 3: Stateless
 
 By applying statelessness constraint:
@@ -101,7 +102,7 @@ Stateless constraint has following tradeoffs:
 
 ### Cacheable
 REST includes cache constraints so that the "second fetch" doesn't have to be made at all if the data is already sitting in your local cache (or can be a request that only uses partial network resources if the cache is an intermediary or server-side). If your data can be designed in such a way to take advantage of this, you can reduce total network traffic by orders of magnitude.
-
+![](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements03.jpg)
 Figure 4: Cacheable
 
 By adding optional non-shared caching:
@@ -113,7 +114,7 @@ By adding optional non-shared caching:
 
 ### Uniform Interface
 The uniform interface constraint at a high level means the interface for a component needs to be generic as possible. It simplifies and decouples the architecture, which enables each part of the architecture to evolve independently.
-
+![](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements05.jpg)
 Figure 5: Uniform Interface
 
 By applying uniform interface constraint:
@@ -175,7 +176,7 @@ Just one example:
 There are many layers between the client and the server. These are called intermediaries and can be added at various points in the request-response path without changing the interfaces between components, where they do things to passing messages such as translation or improving performance with caching. Intermediaries include proxies and gateways.
 
 Proxies are chosen by the client, while gateways are chosen by the origin server or are imposed by the network.
-
+![](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements06.jpg)
 Figure 6: Layered System
 
 By applying a layered system constraint:
@@ -188,6 +189,7 @@ By applying a layered system constraint:
 Trade off: Adds overhead and latency and reduce user perceived performance.
 ### Code on Demand
 Code on demand is an optional constraint. It allows a client to download and execute code from a server.
+![](http://file.mrbool.com/mrbool/articles/Manisha/RESTArchElements/RESTArchElements07.jpg)
 Figure 7: Code on demand
 
 By applying Code on demand constraint:
