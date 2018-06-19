@@ -2,6 +2,12 @@ Welcome to the jersey-rest-api-developer-guide wiki!
 
 Tasks need to do:
 
+* Jersey custom  exception mapping
+* Jersey bean validation web application
+* Jersey Swagger Integration
+* Jersey upload file example
+* Jersey download file example
+
 Upload a File with Jersey using AJAX and HTML5 progress bar
 
 https://memorynotfound.com/upload-a-file-with-jersey-using-ajax-and-html5-progress-bar/
