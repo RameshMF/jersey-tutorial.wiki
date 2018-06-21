@@ -58,12 +58,14 @@ In REST, the various software that interacts with one another are called compone
 	</tr>
 	<tr>
 		<td>User Agent</td>
-		<td>Uses a client connector to initiate a request and becomes the ultimate recipient of the response.</td>
+		<td>Uses a client connector to initiate a request and becomes 
+the ultimate recipient of the response.</td>
 		<td>Browser like Netscape Navigator etc</td>
 	</tr>
 	<tr>
 		<td>Gateway</td>
-		<td>Act as both, client and server in order to forward - with possible translation - requests and responses.</td>
+		<td>Act as both, client and server in order to forward - with possible translation 
+- requests and responses.</td>
 		<td>Squid, CGI, Reverse Proxy</td>
 	</tr>
 	<tr>
