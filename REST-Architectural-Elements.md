@@ -92,7 +92,7 @@ The key aspect of REST is the state of the data elements, its components communi
 	<tr>
 		<td>Resource Identifier</td>
 		<td>Every resource must have a name that uniquely identifies it. Under HTTP these are called URIs. Uniform Resource Identifier (URI) in a RESTful system is a hyperlink to a resource. It is the only means for clients and servers to exchange representations of resources.The relationship between URIs and resources is many to one. A resource can have multiple URIs which provide different information about the location of a resource.</td>
-		<td>Standardized format of URI:scheme://host:port/path?queryString#fragmente.g:http://some.domain.com/orderinfo?id=123</td>
+		<td></td>
 	</tr>
 	<tr>
 		<td>Resource metadata</td>
@@ -102,7 +102,8 @@ The key aspect of REST is the state of the data elements, its components communi
 	<tr>
 		<td>Representation</td>
 		<td>It is something that is sent back and forth between clients and servers.  So, we never send or receive resources, only their representations. A representation captures the current or intended state of a resource. A particular resource may have multiple representations</td>
-		<td>Sequence of bytes, HTML document, archive document, image document</td>
+		<td>Sequence of bytes, HTML document, 
+             archive document, image document</td>
 	</tr>
 	<tr>
 		<td>Representation metadata</td>
