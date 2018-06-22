@@ -2,7 +2,7 @@ This post describes support for Bean Validation in Jersey in terms of the **need
 
 Validation is a process of verifying that some data obey one or more pre-defined constraints. 
 
-1. Bean Validation Dependencies
+## 1. Bean Validation Dependencies
 Bean Validation support in Jersey is provided as an extension module and needs to be mentioned explicitly in your pom.xml file (in case of using Maven):
 ```xml
 <dependency>
