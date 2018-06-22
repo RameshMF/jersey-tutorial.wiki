@@ -195,4 +195,132 @@ Let's look closer at the context of execution of filters and interceptors. The f
 * Client MessageBodyReaders: client message body reader is invoked which reads decompressed data from GZIPInputStream and deserializes the entity.
 * Client: The entity is returned from the readEntity().
 
+5. Name binding
+Filters and interceptors can be name-bound. Name binding is a concept that allows saying to a **JAX-RS** runtime that a specific filter or interceptor will be executed only for a specific resource method. 
+
+Filter or interceptor can be assigned to a resource method using the @NameBinding annotation.
+
+See the following example:
+```java
+...
+import java.lang.annotation.Retention;
+import java.lang.annotation.RetentionPolicy;
+import java.util.zip.GZIPInputStream;
+ 
+import javax.ws.rs.GET;
+import javax.ws.rs.NameBinding;
+import javax.ws.rs.Path;
+import javax.ws.rs.Produces;
+...
+ 
+ 
+// @Compress annotation is the name binding annotation
+@NameBinding
+@Retention(RetentionPolicy.RUNTIME)
+public @interface Compress {}
+ 
+ 
+@Path("helloworld")
+public class HelloWorldResource {
+ 
+    @GET
+    @Produces("text/plain")
+    public String getHello() {
+        return "Hello World!";
+    }
+ 
+    @GET
+    @Path("too-much-data")
+    @Compress
+    public String getVeryLongString() {
+        String str = ... // very long string
+        return str;
+    }
+}
+ 
+// interceptor will be executed only when resource methods
+// annotated with @Compress annotation will be executed
+@Compress
+public class GZIPWriterInterceptor implements WriterInterceptor {
+    @Override
+    public void aroundWriteTo(WriterInterceptorContext context)
+                    throws IOException, WebApplicationException {
+        final OutputStream outputStream = context.getOutputStream();
+        context.setOutputStream(new GZIPOutputStream(outputStream));
+        context.proceed();
+    }
+}
+```
+The example above defines a new @Compress annotation which is a name binding annotation as it is annotated with **@NameBinding**.
+The comments in above example are self-describe.
+## 6. Dynamic binding
+Dynamic binding is a way how to assign filters and interceptors to the resource methods in a dynamic manner. 
+
+```java
+...
+import javax.ws.rs.core.FeatureContext;
+import javax.ws.rs.container.DynamicFeature;
+...
+ 
+@Path("helloworld")
+public class HelloWorldResource {
+ 
+    @GET
+    @Produces("text/plain")
+    public String getHello() {
+        return "Hello World!";
+    }
+ 
+    @GET
+    @Path("too-much-data")
+    public String getVeryLongString() {
+        String str = ... // very long string
+        return str;
+    }
+}
+ 
+// This dynamic binding provider registers GZIPWriterInterceptor
+// only for HelloWorldResource and methods that contain
+// "VeryLongString" in their name. It will be executed during
+// application initialization phase.
+public class CompressionDynamicBinding implements DynamicFeature {
+ 
+    @Override
+    public void configure(ResourceInfo resourceInfo, FeatureContext context) {
+        if (HelloWorldResource.class.equals(resourceInfo.getResourceClass())
+                && resourceInfo.getResourceMethod()
+                    .getName().contains("VeryLongString")) {
+            context.register(GZIPWriterInterceptor.class);
+        }
+    }
+}
+```
+The binding is done using the provider which implements **DynamicFeature** interface. The interface defines one configure method with two arguments, ResourceInfo and FeatureContext. ResourceInfo contains information about the resource and method to which the binding can be done.
+
+## 7. Priorities
+In case you register more filters and interceptors you might want to define an exact order in which they should be invoked. The order can be controlled by the @Priority annotation defined by the **javax.annotation.Priority** class.
+It's a good practice to assign a priority to filters and interceptors.
+
+```java
+...
+import javax.annotation.Priority;
+import javax.ws.rs.Priorities;
+...
+ 
+@Priority(Priorities.HEADER_DECORATOR)
+public class ResponseFilter implements ContainerResponseFilter {
+ 
+    @Override
+    public void filter(ContainerRequestContext requestContext,
+                    ContainerResponseContext responseContext)
+                    throws IOException {
+ 
+        responseContext.getHeaders().add("X-Powered-By", "Jersey :-)");
+    }
+}
+```
+
+Reference:
+https://jersey.github.io/documentation/latest/filters-and-interceptors.html
+
 
