@@ -1,4 +1,4 @@
-https://java-developers-guide.blogspot.com/2018/06/rest-architectural-elements.html
+Read this post: https://java-developers-guide.blogspot.com/2018/06/rest-architectural-elements.html
 
 As stated earlier in the previous article of REST (Introduction to REST), the Representational State Transfer (REST) style is an abstraction of the architectural elements within a distributed hypermedia system. REST distinguishes three classes of architectural elements, they are:
 
