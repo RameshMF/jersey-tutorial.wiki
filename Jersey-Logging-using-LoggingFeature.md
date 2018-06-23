@@ -1,4 +1,4 @@
-Overview 
+## Overview 
 
 Jersey Logging supports the logging request and response via internal client and server filters, which are configured and registered by `LoggingFeature` properties. `LoggingFeature` has been introduced in **Jersey 2.23** version and deprecates an older **LoggingFilter**.
 
