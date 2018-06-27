@@ -266,54 +266,7 @@ CRUD operation for resources is published as REST API by assigning the following
 </tbody>
 </table>
 
-## Resource format
-Let's consider we are using JSON as the format for displaying a resource.
-The explanation hereafter is based on the assumption that JSON is used as the format for displaying a resource.
 
-### JSON Field name
-It is recommended to use “lower camel case” as the JSON field name.
-It is recommended on considering its compatibility with JavaScript, which is assumed as one of the client applications.
-The JSON sample with field name set in “lower camel case”, is as given below.
-In “lower camel case”, first letter of the word is in lowercase and subsequent first letters of words are in uppercase.
-```
-{
-    "memberId" : "M000000001"
-}
-```
-### NULL and blank characters
-It is recommended to differentiate NULL and blank characters as JSON values.
-Although, as application process, NULL and blank characters are often equated, it is advisable to differentiate NULL and blank characters as the value to be set in JSON.
-JSON sample wherein NULL and blank characters are differentiated, is given below.
-```
-{
-    "dateOfBirth" : null,
-    "address1" : ""
-}
-```
-It is recommended to use extended ISO-8601 format as the JSON date field format.
-Format other than extended ISO-8601 format can be used. However, it is advisable to use the extended ISO-8601 format, if there is no particular reason otherwise.
-There are two formats in ISO-8601 namely, basic format and extended format, however, readability is higher in extended format.
-Basically, there are following three formats.
-
-1. yyyy-MM-dd
-```
-{
-    "dateOfBirth" : "1977-03-12"
-}
-```
-
-2. yyyy-MM-dd’T’HH:mm:ss.SSSZ
-```
-{
-    "lastModifiedAt" : "2014-03-12T22:22:36.637+09:00"
-}
-```
-3. yyyy-MM-dd’T’HH:mm:ss.SSS’Z’ (format for UTC)
-```
-{
-    "lastModifiedAt" : "2014-03-12T13:11:27.356Z"
-}
-```
 ## Resource format
 Most the time we use JSON as the format for displaying a resource.
 Let's understand what is naming convention for JSON field names
@@ -322,19 +275,21 @@ It is recommended to use “lower camel case” as the JSON field name.
 It is recommended on considering its compatibility with JavaScript, which is assumed as one of the client applications.
 The JSON sample with field name set in “lower camel case”, is as given below.
 In “lower camel case”, first letter of the word is in lowercase and subsequent first letters of words are in uppercase.
+```
 {
     "memberId" : "M000000001"
 }
-
+```
 ### NULL and blank characters
 It is recommended to differentiate NULL and blank characters as JSON values.
 Although, as application process, NULL and blank characters are often equated, it is advisable to differentiate NULL and blank characters as the value to be set in JSON.
 JSON sample wherein NULL and blank characters are differentiated, is given below.
+```
 {
     "dateOfBirth" : null,
     "address1" : ""
 }
-
+```
 ### Date format
 It is recommended to use extended ISO-8601 format as the JSON date field format.
 Format other than extended ISO-8601 format can be used. However, it is advisable to use the extended ISO-8601 format, if there is no particular reason otherwise.
@@ -342,7 +297,7 @@ There are two formats in ISO-8601 namely, basic format and extended format, howe
 Basically, there are following three formats.
 
 1. yyyy-MM-dd
-``
+```
 {
     "dateOfBirth" : "1977-03-12"
 }
