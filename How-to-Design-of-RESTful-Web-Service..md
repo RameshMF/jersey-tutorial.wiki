@@ -314,10 +314,10 @@ Basically, there are following three formats.
     "lastModifiedAt" : "2014-03-12T13:11:27.356Z"
 }
 ```
-esource format
-It is recommended to use JSON as the format for displaying a resource.
-The explanation hereafter is based on the assumption that JSON is used as the format for displaying a resource.
-5.1.3.4.1. JSON Field name
+## Resource format
+Most the time we use JSON as the format for displaying a resource.
+Let's understand what is naming convention for JSON field names
+### JSON Field name
 It is recommended to use “lower camel case” as the JSON field name.
 It is recommended on considering its compatibility with JavaScript, which is assumed as one of the client applications.
 The JSON sample with field name set in “lower camel case”, is as given below.
@@ -326,7 +326,7 @@ In “lower camel case”, first letter of the word is in lowercase and subseque
     "memberId" : "M000000001"
 }
 
-5.1.3.4.2. NULL and blank characters
+### NULL and blank characters
 It is recommended to differentiate NULL and blank characters as JSON values.
 Although, as application process, NULL and blank characters are often equated, it is advisable to differentiate NULL and blank characters as the value to be set in JSON.
 JSON sample wherein NULL and blank characters are differentiated, is given below.
@@ -335,25 +335,30 @@ JSON sample wherein NULL and blank characters are differentiated, is given below
     "address1" : ""
 }
 
-5.1.3.4.3. Date format
+### Date format
 It is recommended to use extended ISO-8601 format as the JSON date field format.
 Format other than extended ISO-8601 format can be used. However, it is advisable to use the extended ISO-8601 format, if there is no particular reason otherwise.
 There are two formats in ISO-8601 namely, basic format and extended format, however, readability is higher in extended format.
 Basically, there are following three formats.
 
-yyyy-MM-dd
+1. yyyy-MM-dd
+``
 {
     "dateOfBirth" : "1977-03-12"
 }
-yyyy-MM-dd’T’HH:mm:ss.SSSZ
+```
+y2. yyy-MM-dd’T’HH:mm:ss.SSSZ
+```
 {
     "lastModifiedAt" : "2014-03-12T22:22:36.637+09:00"
 }
-yyyy-MM-dd’T’HH:mm:ss.SSS’Z’ (format for UTC)
+```
+3. yyyy-MM-dd’T’HH:mm:ss.SSS’Z’ (format for UTC)
+```
 {
     "lastModifiedAt" : "2014-03-12T13:11:27.356Z"
 }
-
+```
 ### Hypermedia link format
 It is recommended to use the following format to create a hypermedia link.
 
