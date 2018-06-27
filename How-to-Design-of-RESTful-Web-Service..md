@@ -64,33 +64,24 @@ http://api.example.com/{API version}/{path for identifying a resource}
 ### Assigning a path for identifying resource
 The 2 URLs given below are assigned for resources that are published on Web.
 Following is an example of a URI when publishing member information on Web.
-URI format	Typical example of URI	Description
+**Example: It is the URI used for batch operations of resources**
 ```
 URI format : /{Noun that represents collection of resources}
-```
-Example:It is the URI used for batch operations of resources
-```
 /api/v1/members
-```
-```
-URI format: /{Noun that represents collection of resources/resource identifier (ID etc)}
 ```
 Example:It is the URI used while operating a specific resource.
 ```
+URI format: /{Noun that represents collection of resources/resource identifier (ID etc)}
 /api/v1/members/M0001
-```
-```
-UTI format : {Resource URI}/{Noun representing collection of related resources}
 ```
 Example: It is the URI used at the time of batch operation of related resources.
 ```
+UTI format : {Resource URI}/{Noun representing collection of related resources}
 /api/v1/members/M0001/orders
-```
-```
-URI Format: {Resource URI}/{Noun representing collection of related resources}/{Identifier for related resource (ID etc.)}
 ```
 Example: It is the URI used when operating a specific related resource.
 ```
+URI Format: {Resource URI}/{Noun representing collection of related resources}/{Identifier for related resource (ID etc.)}
 /api/v1/members/M0001/orders/O0001
 ```
 ## Assigning HTTP methods
