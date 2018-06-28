@@ -121,3 +121,27 @@ HTTP methods are verbs like GET, POST, PUT, DELETE etc.
 ```
 Keep resources plural, example : /companies
 ```
+
+## Example from Twitter API Doc
+
+### Tweets
+Curate a collection of Tweets
+
+* GET collections/entries
+* GET collections/list
+* GET collections/show
+* POST collections/create
+* POST collections/destroy
+* POST collections/entries/add
+* POST collections/entries/curate
+* POST collections/entries/move
+* POST collections/entries/remove
+* POST collections/update
+
+Look at some widely used APIs to get the hang of this and leverage the intuition of your teammates to refine your API resource URIs. Some example APIs are:
+
+Twitter: https://developer.twitter.com/en/docs/api-reference-index
+
+Facebook: http://developers.facebook.com/docs/reference/api/
+
+LinkedIn: https://developer.linkedin.com/apis
