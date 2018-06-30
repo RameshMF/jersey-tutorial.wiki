@@ -352,6 +352,31 @@ In the above example,
 * Error details list (details)
 are provided as error response formats. It is assumed that the error details list is used when input validation error occurs. It is a format that can retain details like the field in which the error occurred and the information of the error.
 
+### Example:
+```json
+{
+  "links" : [ {
+    "rel" : "self",
+    "href" : "http://localhost:8080/rest-api-web/api/v1/members/M000000001"
+  } ],
+  "memberId" : "M000000001",
+  "firstName" : "John",
+  "lastName" : "Smith",
+  "genderCode" : "1",
+  "dateOfBirth" : "2013-03-14",
+  "emailAddress" : "user1394794959984@test.com",
+  "telephoneNumber" : "09012345678",
+  "zipCode" : "1710051",
+  "address" : "Tokyo",
+  "credential" : {
+    "signId" : "user1394794959984@test.com",
+    "passwordLastChangedAt" : "2014-03-14T11:02:41.477Z",
+    "lastModifiedAt" : "2014-03-14T11:02:41.477Z"
+  },
+  "createdAt" : "2014-03-14T11:02:41.477Z",
+  "lastModifiedAt" : "2014-03-14T11:02:41.477Z"
+}
+```
 ## HTTP Status Code
 
 When the client raises a request to the server through an API, the client should know the feedback, whether it failed, passed or the request was wrong. HTTP status codes are a bunch of standardized codes which has various explanations in various scenarios. The server should always return the right status code.
